@@ -15,6 +15,15 @@ services:
       - book_brain
       - recommend
     restart: unless-stopped
+    labels:
+      logging.enabled: "true"
+      logging.service: "book-brain-gateway"
+      logging.environment: "${LOGGING_ENVIRONMENT:-production}"
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "3"
     networks:
       - app-network
 
@@ -27,6 +36,15 @@ services:
     expose:
       - "3000"
     restart: unless-stopped
+    labels:
+      logging.enabled: "true"
+      logging.service: "book-brain"
+      logging.environment: "${LOGGING_ENVIRONMENT:-production}"
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "3"
     networks:
       - app-network
 
@@ -39,6 +57,15 @@ services:
     expose:
       - "5000"
     restart: unless-stopped
+    labels:
+      logging.enabled: "true"
+      logging.service: "book-brain-recommend"
+      logging.environment: "${LOGGING_ENVIRONMENT:-production}"
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "3"
     networks:
       - app-network
 
